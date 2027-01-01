@@ -21,6 +21,10 @@ if systemctl is-active --quiet k3s; then
   success_count=$((success_count + 1))
 else
   echo "⚠️  k3s is NOT running."
+  if ! command -v k3s >/dev/null 2>&1; then
+    echo "   k3s is not installed. If the unit's core services run as systemd units, install k3s for"
+    echo "   your own workloads with: sudo apt install k3s-cw-deployment"
+  fi
 fi
 
 if [ $success_count = 1 ]; then

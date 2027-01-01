@@ -350,7 +350,7 @@ Sample output:
 
 ```
 ingress.networking.k8s.io "multi-service-ingress" deleted
-middleware.traefik.containo.us "strip-file-prefix" deleted
+middleware.traefik.io "strip-file-prefix" deleted
 service "file-service" deleted
 deployment.apps "file-service" deleted
 service "md5sum-service" deleted

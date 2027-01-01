@@ -44,31 +44,30 @@ pip install -r requirements.txt
 
 ## Run
 
-Note: it is currently hardcoded to be an OTLP Receiver at port 4444, and will rebroadcast the data in JSON format (not protobuf)
+The receiver takes OTLP over HTTP on port 4445 (set `OTLP_RECEIVER_PORT` to change it) and rebroadcasts the data as JSON (not protobuf). Port 4444 is not used: from the January 2027 release the unit's api-server takes it for its own live telemetry stream.
 
-First you must configure your OTEL-collector to export to this port
+First point the unit's collector at the receiver. From the January 2027 release the collector reads your export settings from `/etc/cambrian/otel-collector/export.yaml`, which no package installs or overwrites, so it survives upgrades. The same file works whether the unit's services run in k3s or as systemd units. Write:
 
-Note: For the default GigRouter install, this file is at: `/etc/gigrouter/k3s/manifests/otel-collector.yaml`
-
-* first add a new Exporter to your otel-collector.yaml (indentation is important and must align with other exporters in section):
-```bash
+```yaml
 exporters:
-    otlphttp:
-      endpoint: http://<your address here>:4444
+  otlphttp/receiver:
+    endpoint: http://<receiver address>:4445
+service:
+  pipelines:
+    metrics/export:
+      exporters: [otlphttp/receiver]
 ```
-* then in the same otel-collector.yaml be sure to add your new exporter to the metrics pipeline exports:
-```bash
-pipelines:
-    metrics:
-      receivers: [otlp, hostmetrics]
-      exporters: [APPEND_TO_EXISTING_LIST, otlphttp]
-```
-* restart your collector
+
+`<receiver address>` is the address of the machine running the receiver. If that is the unit itself: under k3s the collector runs in a pod, so use the unit's own network address, not `127.0.0.1`; with systemd services `127.0.0.1` works. The receiver handles metrics only, so don't add it to `logs/export`.
+
+Then restart the collector:
 
 ```bash
-kubectl apply -f /etc/gigrouter/k3s/manifests/otel-collector.yaml
-kubectl rollout restart deployment otel-collector
+kubectl rollout restart deployment/otel-collector   # services in k3s (the default)
+sudo systemctl restart otelcol-contrib              # services as systemd units
 ```
+
+On releases before January 2027 there is no `export.yaml`: the collector configuration is the k3s manifest `/etc/cambrian/k3s/manifests/otel-collector.yaml` (`/etc/gigrouter/k3s/manifests/` on older units), and a package upgrade overwrites any change to it.
 
 Now Run your python receiver
 ```
@@ -77,7 +76,7 @@ python otlpReceiverServer.py
 
 - **Connect external websocket client (from another terminal session)**
 ```bash
-websocat ws://localhost:4444/ws/metrics # or specify IP address if from other machine
+websocat ws://localhost:4445/ws/metrics # or specify IP address if from other machine
 ```
 
 Since `websocat` is only for testing, it's not listed in the prerequisites but you can install (if needed) from a bash shell with:

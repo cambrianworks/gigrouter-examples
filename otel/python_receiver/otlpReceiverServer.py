@@ -1,6 +1,7 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Request, Response
 import uvicorn
 import json
+import os
 from opentelemetry.proto.collector.metrics.v1.metrics_service_pb2 import ExportMetricsServiceRequest
 from google.protobuf.json_format import MessageToJson
 import gzip
@@ -78,4 +79,4 @@ async def receive_metrics(request: Request):
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=4444)
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("OTLP_RECEIVER_PORT", "4445")))
