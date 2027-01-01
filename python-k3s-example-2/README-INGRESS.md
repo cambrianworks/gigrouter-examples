@@ -170,7 +170,7 @@ Ingress (http 80 and https 443) for (`/md5`) --> `svc/md5sum-service:80` --> `de
 
 <!-- inline: project/k3s/middleware.yaml -->
 ```
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: strip-file-prefix

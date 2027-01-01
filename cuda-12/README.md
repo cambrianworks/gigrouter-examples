@@ -1,5 +1,7 @@
 # CUDA 12.2 Installation and Usage
 
+**Only for the Ubuntu-based BSP 1.x (Ubuntu 20.04, L4T R35.5).** BSP 2.x, the Yocto-based image, already ships CUDA and the NVIDIA container runtime; the install script refuses to run there.
+
 This doc has instructions for installing and configuring CUDA 12.2 & nvidia-container-toolkit on GigRouters running L4T R35.5.0. Both of these pieces of software are necessary for running containerized cuda-12 workloads.
 
 ## Quick Start
@@ -45,7 +47,7 @@ CUDA is accessible under Docker (or other container runtimes) thanks to the nvid
 Before running containerized workloads you'll need to configure the runtime. The following will configure docker:
 
 ```bash
-sudo nvidia-ctk runtime continure --runtime=docker
+sudo nvidia-ctk runtime configure --runtime=docker
 sudo systemctl restart docker
 ```
 

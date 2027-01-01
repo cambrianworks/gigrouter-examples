@@ -2,6 +2,8 @@
 
 This page links to examples specifically designed to run in a `k3s` environment on GigRouter devices. For broad readability, examples are Python-based and highlight key features such as launching services, container communication, persistent storage, and building images.
 
+**Before you start:** these examples need k3s running on the unit (`bin/check-k3s`). It runs by default. If your unit's core services run as systemd units instead, k3s may not be installed; see "Which examples fit your unit" in the [top-level README](./README.md).
+
 **Note:** Most of the steps in these examples should run on any standard Linux machine under a `bash` shell with the following (representative but non-exhaustive list of) tools installed: `k3s` `stern` `curl` `docker`
 
 ## Prerequisites
