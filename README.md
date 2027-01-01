@@ -26,6 +26,7 @@ This repository includes:
 
 - [Example k3s applications](./K3S-EXAMPLES.md): Python-based examples demonstrating HTTP services, persistent volumes, inter-service communication, and Docker-to-k3s image workflows.
 - [Python OTLP Receiver](./otel/python_receiver/README.md): A FastAPI-based server that receives OpenTelemetry metrics, converts them to JSON and streams the output to a websocket.
+- [A payload that publishes its own telemetry, run as a service](./payload-service-example/README.md): publish your application's metrics to the unit's collector over OTLP, and run it as a systemd service with restart and resource limits. No k3s needed.
 - [CUDA 12 Support](./cuda-12/README.md): Instructions for installing and enabling CUDA 12 support on GigRouters with the Ubuntu-based BSP 1.x (L4T R35.5). BSP 2.x already includes CUDA.
 
 ## License
